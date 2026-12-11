@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkShield</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f5f1;
+  --card: #ffffff;
+  --ink: #16181d;
+  --muted: #6b6f78;
+  --line: #e3e1da;
+  --brand: #1f4d3f;
+  --safe: #1f7a4d;
+  --safe-bg: #e8f3ec;
+  --warn: #a86410;
+  --warn-bg: #fbf1e1;
+  --danger: #b3261e;
+  --danger-bg: #fbe9e7;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: "Instrument Sans", system-ui, sans-serif; font-size: 16px; line-height: 1.5; }
+
+header { max-width: 960px; margin: 0 auto; padding: 22px 20px; display: flex; align-items: center; justify-content: space-between; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
+.logo svg { width: 26px; height: 26px; }
+nav a { color: var(--muted); text-decoration: none; margin-left: 24px; font-size: 15px; }
+
+main { max-width: 720px; margin: 0 auto; padding: 56px 20px 80px; }
+h1 { font-size: 44px; line-height: 1.1; letter-spacing: -0.025em; font-weight: 700; }
+.sub { color: var(--muted); font-size: 18px; margin-top: 14px; max-width: 520px; }
+
+form { margin-top: 32px; display: flex; gap: 10px; }
+input { flex: 1; min-width: 0; font: inherit; font-family: "Geist Mono", monospace; font-size: 15px; padding: 15px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); outline: none; }
+input:focus { border-color: var(--brand); }
+button { font: inherit; font-weight: 600; padding: 0 24px; border: 0; border-radius: 10px; background: var(--brand); color: #fff; cursor: pointer; }
+.hint { color: var(--muted); font-size: 14px; margin-top: 10px; }
+
+.examples { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.examples button { background: none; color: var(--brand); padding: 0; font-weight: 400; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.error { margin-top: 24px; padding: 14px 16px; border-radius: 10px; background: var(--danger-bg); color: var(--danger); font-size: 15px; }
+button:disabled { opacity: .6; cursor: default; }
+.result { margin-top: 36px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.verdict { padding: 22px 24px; display: flex; align-items: center; gap: 16px; }
+.badge { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
+.badge svg { width: 22px; height: 22px; }
+.verdict h2 { font-size: 22px; letter-spacing: -0.01em; }
+.verdict p { color: var(--muted); font-size: 15px; }
+.score { margin-left: auto; text-align: right; }
+.score b { font-size: 28px; letter-spacing: -0.02em; }
+.score span { display: block; color: var(--muted); font-size: 13px; }
+
+.meter { margin: 0 24px; height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--safe) 0 40%, var(--warn) 40% 70%, var(--danger) 70%); position: relative; opacity: .9; }
+.meter i { position: absolute; top: -5px; width: 4px; height: 16px; border-radius: 2px; background: var(--ink); transform: translateX(-2px); }
+.scale { display: flex; justify-content: space-between; margin: 8px 24px 0; font-size: 12px; color: var(--muted); }
+
+.url { margin: 22px 24px 0; padding: 12px 14px; background: var(--bg); border-radius: 8px; font-family: "Geist Mono", monospace; font-size: 14px; word-break: break-all; }
+.details { padding: 22px 24px 24px; }
+.details h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+.details ul { list-style: none; padding: 0; }
+.details li { padding: 10px 0; border-top: 1px solid var(--line); display: flex; gap: 10px; font-size: 15px; }
+.details li:first-child { border-top: 0; }
+.dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 8px; flex-shrink: 0; }
+.advice { padding: 16px 24px; font-size: 15px; border-top: 1px solid var(--line); }
+
+.danger .badge { background: var(--danger-bg); color: var(--danger); } .danger h2 { color: var(--danger); } .danger .dot { background: var(--danger); } .danger .advice { background: var(--danger-bg); }
+.warn .badge { background: var(--warn-bg); color: var(--warn); } .warn h2 { color: var(--warn); } .warn .dot { background: var(--warn); } .warn .advice { background: var(--warn-bg); }
+.safe .badge { background: var(--safe-bg); color: var(--safe); } .safe h2 { color: var(--safe); } .safe .dot { background: var(--safe); } .safe .advice { background: var(--safe-bg); }
+
+.how { margin-top: 64px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border-top: 1px solid var(--line); padding-top: 28px; }
+.how b { display: block; font-size: 15px; margin-bottom: 4px; }
+.how p { color: var(--muted); font-size: 14px; }
+footer { max-width: 960px; margin: 0 auto; padding: 24px 20px 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+
+@media (max-width: 600px) {
+  h1 { font-size: 32px; }
+  main { padding-top: 28px; }
+  form { flex-direction: column; }
+  button { padding: 14px; }
+  nav { display: none; }
+  .how { grid-template-columns: 1fr; }
+  .verdict { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#1f4d3f" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke-linecap="round"/></svg>
+    LinkShield
+  </div>
+  <nav><a href="#how">How it works</a></nav>
+</header>
+
+<main>
+  <h1>Check a link before you open it.</h1>
+  <p class="sub">Got a link on WhatsApp, SMS or email that looks off? Paste it here and see how risky it is.</p>
+
+  <form id="form">
+    <input id="link" placeholder="https://example.com/..." autocomplete="off" spellcheck="false">
+    <button id="go">Check link</button>
+  </form>
+  <p class="hint">We only read the link text. The website itself is never opened.</p>
+  <p class="examples">Try: <button type="button" data-url="https://instapay-egypt-refund.xyz/claim">a scam link</button> &middot; <button type="button" data-url="https://www.youtube.com/watch?v=dQw4w9WgXcQ">a normal link</button></p>
+
+  <div id="out"></div>
+
+  <section class="how" id="how">
+    <div><b>1. Paste the link</b><p>Copy it from the message exactly as you got it.</p></div>
+    <div><b>2. We check it</b><p>31 signs are measured: the domain, its length, known tricks and more.</p></div>
+    <div><b>3. Get a verdict</b><p>Safe, suspicious or dangerous, with the reasons behind it.</p></div>
+  </section>
+</main>
+
+<footer>LinkShield &middot; Machine Learning course project, 2026</footer>
+
+<script>
+const icons = {
+  danger: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/></svg>',
+  safe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+};
+const form = document.getElementById("form");
+const input = document.getElementById("link");
+const button = document.getElementById("go");
+const out = document.getElementById("out");
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function render(r) {
+  const card = el("div", "result " + r.level);
+  card.innerHTML = `
+    <div class="verdict">
+      <div class="badge">${icons[r.level]}</div>
+      <div><h2></h2><p></p></div>
+      <div class="score"><b>${r.score}%</b><span>risk</span></div>
+    </div>
+    <div class="meter"><i style="left:${r.score}%"></i></div>
+    <div class="scale"><span>Safe</span><span>Suspicious</span><span>Dangerous</span></div>
+    <div class="url"></div>
+    <div class="details"><h3>Why</h3><ul></ul></div>
+    <div class="advice"></div>`;
+  card.querySelector("h2").textContent = r.title;
+  card.querySelector(".verdict p").textContent = r.line;
+  card.querySelector(".url").textContent = r.url;
+  card.querySelector(".advice").textContent = r.advice;
+  const list = card.querySelector("ul");
+  r.reasons.forEach(text => {
+    const li = el("li");
+    li.append(el("span", "dot"), document.createTextNode(text));
+    list.append(li);
+  });
+  out.replaceChildren(card);
+}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const url = input.value.trim();
+  if (!url) { input.focus(); return; }
+  button.disabled = true;
+  button.textContent = "Checking...";
+  try {
+    const res = await fetch("/check", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url })
+    });
+    const data = await res.json();
+    if (data.error) out.replaceChildren(el("div", "error", data.error));
+    else render(data);
+  } catch {
+    out.replaceChildren(el("div", "error", "Couldn't reach the server. Make sure app.py is running."));
+  }
+  button.disabled = false;
+  button.textContent = "Check link";
+});
+
+document.querySelectorAll(".examples button").forEach(b => {
+  b.addEventListener("click", () => {
+    input.value = b.dataset.url;
+    form.requestSubmit();
+  });
+});
+</script>
+</body>
+</html>
